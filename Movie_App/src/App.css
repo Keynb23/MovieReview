@@ -1,0 +1,300 @@
+/* --- APP CONTAINER AND OVERLAY --- */
+.app-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: var(--space-lg);
+    z-index: 0;
+}
+
+
+/* --- MOVIE LIST CONTAINER --- */
+.movie-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    width: 100%;
+    z-index: 1;
+}
+
+/* --- MOVIE CARD - DEFAULT (NON-ACTIVE) STATE --- */
+.movie-card {
+    position: relative;
+    width: 75px;
+    height: 150px;
+    border-radius: var(--br-sm);
+    overflow: hidden; /* Ensure overflow is hidden for inactive cards */
+    cursor: pointer;
+    box-shadow: var(--bs-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--pc);
+    border: 1px solid var(--tc-muted);
+}
+
+.movie-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--bs-md);
+}
+
+/* --- MOVIE CARD - ACTIVE STATE --- */
+.movie-card.active {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95vw;
+    height: 85vh;
+    max-width: 1200px;
+    max-height: 800px;
+    z-index: 100; /* Higher than overlay */
+    border-radius: var(--br-md);
+    box-shadow: var(--bs-lg);
+    display: flex;
+    flex-direction: row; /* Text on left, poster on right */
+    justify-content: space-between; /* Space between text and poster */
+    align-items: stretch;
+    padding: var(--space-md);
+    background-color: black;
+    overflow: hidden; /* Hide overflow content if text is too long */
+}
+
+/* --- CLOSE BUTTON --- */
+.close-button {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    color: var(--pc);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: var(--fs-xl);
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 100; /* Very high z-index to ensure clickability */
+    /* Removed transition */
+}
+
+.close-button:hover {
+    background-color: rgba(255, 0, 0, 0.7);
+    transform: scale(1.1);
+}
+
+/* --- CONTENT WITHIN ACTIVE CARD --- */
+.movie-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.movie-info-text {
+    flex: 1; /* Takes up available space */
+    padding-right: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    color: var(--text-color);
+    overflow-y: auto;
+    padding-bottom: var(--space-sm);
+    padding-left: var(--space-sm); /* Add left padding for text */
+    background-color: var(--lm-card-bg); /* Solid background for text area */
+    border-radius: var(--br-md); /* Match card border radius */
+}
+
+body.dark-theme .movie-info-text {
+    background-color: var(--dm-card-bg);
+}
+
+.movie-info-text h2.movie-title {
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-xs);
+    color: var(--tc-accent);
+    text-align: left;
+}
+
+.movie-info-text p {
+    font-size: var(--fs-sm);
+    margin-bottom: var(--space-xxs);
+    text-align: left;
+    max-width: none;
+}
+
+.movie-info-text .my-review-display {
+    font-size: var(--fs-lg);
+    margin-top: var(--space-sm);
+    color: var(--ac2);
+    text-align: left;
+}
+
+/* --- POSTER IMAGE FOR ACTIVE CARD --- */
+.movie-poster-active-container {
+    flex: 0 0 40%; /* Take 40% of the width, adjust as needed */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--lm-card-bg); /* Match card background or make transparent */
+    border-radius: var(--br-md); /* Match card border radius */
+}
+
+body.dark-theme .movie-poster-active-container {
+    background-color: var(--dm-card-bg);
+}
+
+.movie-poster-active {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Ensure the whole poster is visible */
+    border-radius: var(--br-sm);
+}
+
+
+/* --- THUMBNAIL IMAGE FOR NON-ACTIVE CARD --- */
+.movie-poster-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--br-sm);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* Placeholder for no poster */
+.no-poster {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background-color: var(--tc-muted);
+    color: var(--pc);
+    font-size: var(--fs-xs);
+    text-align: center;
+    border-radius: var(--br-sm);
+}
+
+
+/* --- REVIEW FUNCTION STYLES --- */
+.review-section {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    border: 1px solid var(--tc-muted);
+    border-radius: var(--br-sm);
+    background-color: var(--lm-card-bg);
+    color: var(--text-color);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+body.dark-theme .review-section {
+    background-color: var(--dm-card-bg);
+}
+
+.rating-input-container {
+    margin-top: var(--space-sm);
+}
+
+.rating-input {
+    width: 80px;
+    padding: var(--space-xs);
+    border: 1px solid var(--tc-muted);
+    border-radius: var(--br-xs);
+    font-size: var(--fs-md);
+    text-align: center;
+    background-color: var(--pc);
+    color: var(--sc);
+    -moz-appearance: textfield; /* Firefox: remove number input arrows */
+}
+
+.rating-input::-webkit-outer-spin-button,
+.rating-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+/* --- NAVIGATION BUTTONS --- */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: var(--space-lg);
+}
+
+.nav-button {
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--ac1);
+    color: var(--pc);
+    border: none;
+    border-radius: var(--br-xs);
+    cursor: pointer;
+    font-size: var(--fs-sm);
+    /* Removed transition */
+    box-shadow: var(--bs-xxs);
+}
+
+.nav-button:hover {
+    background-color: var(--tc-accent);
+    transform: translateY(-2px);
+}
+
+.nav-button:active {
+    transform: translateY(0);
+}
+
+
+/* --- RESPONSIVE ADJUSTMENTS FOR ACTIVE CARD --- */
+@media (max-width: 768px) {
+    .movie-card.active {
+        flex-direction: column;
+        padding: var(--space-sm);
+        justify-content: flex-start;
+    }
+
+    .movie-info-text {
+        padding-right: 0;
+        padding-bottom: var(--space-md);
+        text-align: center;
+        flex: none;
+        width: 100%;
+        padding-left: var(--space-sm);
+    }
+
+    .movie-info-text h2.movie-title,
+    .movie-info-text p,
+    .movie-info-text .my-review-display {
+        text-align: center;
+    }
+
+    .movie-poster-active-container {
+        width: 100%;
+        height: 50%;
+        order: -1;
+        padding-bottom: var(--space-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .movie-card.active {
+        width: 98vw;
+        height: 90vh;
+    }
+}

@@ -1,0 +1,214 @@
+/* Universal Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Root Variables */
+:root {
+    /* color scheme */
+    color-scheme: light dark;
+
+    /* light mode */
+    --lm-bg: okhlc(210, 0.01, 97%);
+    --lm-card-bg: okhlc(210, 0.01, 94%);
+
+    /* dark mode */
+    --dm-bg: okhlc(270, 0.01, 15%);
+    --dm-card-bg: okhlc(270, 0.01, 20%);
+
+    /* colors */
+    --pc: okhlc(210, 0.01, 97%);
+    --sc: okhlc(270, 0.01, 21%);
+    --ac1: okhlc(90, 0.28, 78%);      /* saffron */
+    --ac2: okhlc(30, 0.22, 47%);      /* engineering orange */
+
+    /* text colors */
+    --tc-lm: okhlc(270, 0.01, 30%);
+    --tc-dm: okhlc(210, 0.01, 90%);
+    --tc-accent: okhlc(90, 0.28, 50%);
+    --tc-muted: okhlc(210, 0.01, 60%);
+    --tc-error: okhlc(30, 0.22, 47%);
+    --tc-success: okhlc(120, 0.4, 50%);
+    --tc-warning: okhlc(60, 0.3, 60%);
+    --tc-info: okhlc(240, 0.3, 55%);
+    --tc-link: okhlc(300, 0.3, 50%);
+    --tc-link-hover: okhlc(300, 0.3, 60%);
+    --tc-link-active: okhlc(300, 0.3, 70%);
+    --tc-link-visited: okhlc(300, 0.3, 45%);
+    --tc-disabled: okhlc(270, 0.01, 65%);
+
+    /* spacing */
+    --space-xxs: 0.125rem;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+    --space-xxl: 8rem;
+
+    /* font sizes */
+    --fs-xxs: 0.625rem;
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-md: 1rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.5rem;
+    --fs-xxl: 2rem;
+
+    /* font weights */
+    --fw-light: 300;
+    --fw-normal: 400;
+    --fw-medium: 500;
+    --fw-bold: 700;
+
+    /* border radius */
+    --br-xxs: 0.125rem;
+    --br-xs: 0.25rem;
+    --br-sm: 0.5rem;
+    --br-md: 1rem;
+    --br-lg: 2rem;
+    --br-xl: 4rem;
+    --br-xxl: 8rem;
+
+    /* shadows */
+    --bs-xxs: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    --bs-xs: rgba(0, 0, 0, 0.16) 0px 2px 8px;
+    --bs-sm: rgba(0, 0, 0, 0.16) 0px 4px 16px;
+    --bs-md: rgba(0, 0, 0, 0.16) 0px 8px 24px;
+    --bs-lg: rgba(0, 0, 0, 0.16) 0px 16px 48px;
+    --bs-xl: rgba(0, 0, 0, 0.16) 0px 32px 64px;
+    --bs-xxl: rgba(0, 0, 0, 0.16) 0px 64px 128px;
+}
+
+
+/* Dark Mode styles using prefers-color-scheme media query */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-color: var(--dm-bg);
+        --text-color: var(--tc-dm);
+        --h1-color: var(--ac1);
+    }
+}
+
+/* Optional: Manual theme toggle (overrides prefers-color-scheme) */
+body.light-theme {
+    --background-color: var(--lm-bg);
+    --text-color: var(--tc-lm);
+    --h1-color: var(--tc-error);
+}
+
+body.dark-theme {
+    --background-color: var(--dm-bg);
+    --text-color: var(--tc-dm);
+    --h1-color: var(--ac1);
+}
+
+/* Apply the variables to elements */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-md);
+}
+
+/* typography */
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--h1-color);
+}
+
+h1 {
+    font-size: var(--fs-xxl);
+    margin-bottom: var(--space-sm);
+    text-align: center;
+}
+
+p {
+    font-size: var(--fs-md);
+    line-height: 1.6;
+    max-width: 800px;
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.theme-buttons {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.theme-button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease-in-out;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.theme-button:hover {
+    transform: scale(1.05);
+}
+
+/* Specific button styles */
+#lightModeBtn {
+    background-color: #ffffff;
+    color: #4a5568;
+    border-color: #cbd5e0;
+}
+
+#lightModeBtn:hover {
+    background-color: #f7fafc;
+    border-color: #a0aec0;
+}
+
+#darkModeBtn {
+    background-color: #2d3748;
+    color: #ffffff;
+    border-color: #4a5568;
+}
+
+#darkModeBtn:hover {
+    background-color: #4a5568;
+    border-color: #718096;
+}
+
+#systemModeBtn {
+    background-color: #4299e1;
+    color: #ffffff;
+    border-color: #3182ce;
+}
+
+#systemModeBtn:hover {
+    background-color: #3182ce;
+    border-color: #2b6cb0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    h1 {
+        font-size: var(--fs-xl);
+    }
+    p {
+        font-size: var(--fs-sm);
+    }
+    .theme-buttons {
+        flex-direction: column;
+    }
+    .theme-button {
+        width: 100%;
+    }
+}
